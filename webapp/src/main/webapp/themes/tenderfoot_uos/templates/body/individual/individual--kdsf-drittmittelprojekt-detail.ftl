@@ -57,8 +57,9 @@
                         <br/>
 
                         <#-- Check if project is still running or finished -->
-                        <@p.projectRuntime ProjectEndDateTime />
-
+                        <#if ProjectEndDateTime??>
+                            <@p.projectRuntime ProjectEndDateTime />
+                        </#if>
                         <#--  Most-specific types -->
                         <@p.mostSpecificTypes individual />
                         <span id="iconControlsVitro"><img id="uriIcon" title="${individual.uri}" class="middle" src="${urls.images}/individual/uriIcon.gif" alt="uri icon"/></span>
