@@ -80,6 +80,7 @@
 				<owl:unionOf rdf:parseType="Collection">
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Beschaeftigter"/>
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+                    <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt"/>
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Publikation"/>
                     <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#StrukturiertesPromotionsprogramm"/>
                     <owl:Class rdf:about="http://vivoweb.org/ontology/core#Presentation"/>
@@ -194,7 +195,14 @@
 		<rdfs:label xml:lang="de-DE">Finanzierung durch</rdfs:label>
         <rdfs:label xml:lang="en-US">Financing</rdfs:label>
 		<rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:domain rdf:resource="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+        <rdfs:domain>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+                    <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt"/>
+				</owl:unionOf>
+			</owl:Class>
+		</rdfs:domain>
         <rdfs:range rdf:resource="http://kerndatensatz-forschung.de/owl/Basis#Mittelgeber"/>
         <Meta:inhaltlicheDefinition>Dr12</Meta:inhaltlicheDefinition>
         <vitro:hiddenFromDisplayBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
@@ -239,6 +247,7 @@
 				<owl:unionOf rdf:parseType="Collection">
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Beschaeftigter"/>
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+                    <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt"/>
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Publikation"/>
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#StrukturiertesPromotionsprogramm"/>
                     <owl:Class rdf:about="http://vivoweb.org/ontology/core#AcademicDepartment"/>
@@ -1206,6 +1215,18 @@ Hinweis: Es wird empfohlen, diese Angabe aus entsprechenden Zeitpunktdaten zu be
         <Meta:inhaltlicheDefinition>Dr2a</Meta:inhaltlicheDefinition>
         <Meta:inhaltlicheDefinition>Dr30</Meta:inhaltlicheDefinition>
         <obo:IAO_0000115>Drittmittelprojekte im Sinne des Kerndatensatzes sind zeitlich befristet geförderte Forschungsaktivitäten mit Startdatum, Enddatum und Forschungsgegenstand, deren Finanzierung aus Drittmitteln erfolgt.</obo:IAO_0000115>
+        <vitro:hiddenFromDisplayBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
+        <vitro:hiddenFromPublishBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
+        <vitro:inClassGroup rdf:resource="http://vivoweb.org/ontology#vitroClassGroupactivities"/>
+        <vitro:prohibitedFromUpdateBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
+        <vitro:customDisplayViewAnnot rdf:datatype="http://www.w3.org/2001/XMLSchema#string">individual--kdsf-drittmittelprojek.ftl</vitro:customDisplayViewAnnot>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt">
+		<rdfs:label xml:lang="de-DE">Sondermittelprojekt</rdfs:label>
+        <rdfs:label xml:lang="en-US">special-fund project</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ERO_0000014"/>
+        <obo:IAO_0000115>Sondermittelprojekt - Erweiterung uos</obo:IAO_0000115>
         <vitro:hiddenFromDisplayBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
         <vitro:hiddenFromPublishBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
         <vitro:inClassGroup rdf:resource="http://vivoweb.org/ontology#vitroClassGroupactivities"/>

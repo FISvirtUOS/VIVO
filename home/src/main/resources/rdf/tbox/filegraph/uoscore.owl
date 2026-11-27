@@ -152,7 +152,14 @@
   <owl:DatatypeProperty rdf:about="https://fis.uos.de/vivouos/ontology/uoscore/ergebniszusammenfassung">
     <rdfs:label xml:lang="de-DE">Ergebniszusammenfassung </rdfs:label>
     <rdfs:label xml:lang="en-US">summary of results</rdfs:label>
-    <rdfs:domain rdf:resource="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+    <rdfs:domain>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+          <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt"/>
+				</owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
     <vitro:hiddenFromDisplayBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
     <vitro:prohibitedFromUpdateBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
     <vitro:hiddenFromPublishBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
@@ -163,7 +170,14 @@
   <owl:DatatypeProperty rdf:about="https://fis.uos.de/vivouos/ontology/uoscore/hatexterneprojektseite">
     <rdfs:label xml:lang="de-DE">Externe Projektseite</rdfs:label>
     <rdfs:label xml:lang="en-US">External project page</rdfs:label>
-    <rdfs:domain rdf:resource="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+    <rdfs:domain>
+			<owl:Class>
+				<owl:unionOf rdf:parseType="Collection">
+          <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+          <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt"/>
+				</owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
     <vitro:hiddenFromDisplayBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
     <vitro:prohibitedFromUpdateBelowRoleLevelAnnot rdf:resource="http://vitro.mannlib.cornell.edu/ns/vitro/role#public"/>
@@ -192,6 +206,7 @@
 				<owl:unionOf rdf:parseType="Collection">
 					<owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Dissertation"/>
           <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Drittmittelprojekt"/>
+          <owl:Class rdf:about="http://kerndatensatz-forschung.de/owl/Basis#Sondermittelprojekt"/>
 				</owl:unionOf>
       </owl:Class>
     </rdfs:domain>
