@@ -23,6 +23,7 @@ display:DefaultMenu
     display:hasElement display:LeitlinieMenuItem ;
     display:hasElement display:ProjectsMenuItem ;
     display:hasElement display:GradkollegMenuItem ;
+    display:hasElement display:TransferpoolMenuItem ;
     display:hasElement display:completedPromotionsMenuItem ;
     display:hasElement display:ResearchResultsMenuItem .
 
@@ -75,6 +76,12 @@ display:GradkollegMenuItem
     display:menuPosition 9;
     display:linkText "Graduiertenkollegs";
     display:toPage display:Gradkollegs .
+
+display:TransferpoolMenuItem
+    a display:NavigationElement ;
+    display:menuPosition 9;
+    display:linkText "Transferpool-Projekte";
+    display:toPage display:Transferpool .
 
 display:completedPromotionsMenuItem
     a display:NavigationElement ;
@@ -149,6 +156,16 @@ display:Gradkollegs
     display:title "Graduiertenkollegs" ;
     display:urlMapping "/gradkollegs";
     display:hasDataGetter display:organizationsDataGetter .
+
+
+display:Transferpool
+    a display:Page ;
+    a display:ClassGroupPage;
+    display:forClassGroup vivoweb:vitroClassGrouporganizations ;
+    display:requiresBodyTemplate "page-classgroup-transferpool.ftl" ;
+    display:title "Transferpool-Projekte" ;
+    display:urlMapping "/transferpool";
+    display:hasDataGetter display:transferpoolDataGetter .
 
 display:completedPromotions
     a display:Page ;
